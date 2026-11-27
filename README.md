@@ -2,4 +2,4 @@
 
 USB install: https://pixelwave.github.io/currnt/
 
-Each release tag is the firmware version (`2026.48.5`). The meter installs `currnt.ota.bin` and checks `currnt.ota.md5`. The factory image on this page is only for the USB installer. It is built for the v1.x Unit PoE-P4.
+Each release tag is the firmware version (`2026.48.6`). The meter installs `currnt.ota.bin` and checks `currnt.ota.md5`. The factory image on this page is only for the USB installer. It is built for the v1.x Unit PoE-P4.
