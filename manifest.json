@@ -1,0 +1,21 @@
+{
+  "name": "CURRNT",
+  "version": "2026.48.4",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 0,
+  "builds": [
+    {
+      "chipFamily": "ESP32-P4",
+      "serialType": "cdc",
+      "parts": [
+        { "path": "currnt-factory.bin", "offset": 0 }
+      ]
+    },
+    {
+      "chipFamily": "ESP32-P4",
+      "parts": [
+        { "path": "currnt-factory.bin", "offset": 0 }
+      ]
+    }
+  ]
+}

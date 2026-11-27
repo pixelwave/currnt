@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flash CURRNT 2026.48.4</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #08090a;
+      --fg: #f7f8f8;
+      --muted: #8a8f98;
+      --accent: #f5a623;
+      --line: rgba(255, 255, 255, 0.08);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    main {
+      max-width: 38rem;
+      margin: 0 auto;
+      padding: 4.5rem 1.5rem 3rem;
+    }
+    p { color: var(--muted); }
+    h1 { font-size: 2rem; font-weight: 560; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+    .kicker { color: var(--accent); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.8rem; }
+    .release {
+      margin: 0 0 1.5rem;
+      padding: 1rem 1.15rem 1.05rem;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--accent);
+      background: rgba(245, 166, 35, 0.08);
+    }
+    .release-label {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.78rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+    .release-version {
+      margin: 0.15rem 0 0;
+      color: var(--accent);
+      font-size: 3.25rem;
+      font-weight: 560;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    ol { padding-left: 1.2rem; color: var(--muted); }
+    li + li { margin-top: 0.35rem; }
+    a { color: var(--fg); }
+    esp-web-install-button { --esp-tools-button-color: var(--accent); --esp-tools-button-text-color: #1a1208; }
+    .install { margin: 1.6rem 0 1.8rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="kicker">CURRNT</p>
+    <h1>Install the PoE meter firmware.</h1>
+    <section class="release" aria-labelledby="firmware-version-label">
+      <p class="release-label" id="firmware-version-label">Current firmware</p>
+      <p class="release-version" id="firmware-version">2026.48.4</p>
+    </section>
+    <p>Chrome or Edge on this computer, with the Unit PoE-P4 plugged in by a USB data cable. This image is for the v1.x Unit PoE-P4. After this USB install, the meter checks GitHub and installs a newer release on its own.</p>
+    <div class="install">
+      <esp-web-install-button manifest="manifest.json">
+        <button slot="activate">Connect and install</button>
+        <span slot="unsupported">Use Chrome or Edge on a computer. This browser cannot reach the USB port.</span>
+        <span slot="not-allowed">Open https://pixelwave.github.io/currnt/ so Chrome can use the USB port.</span>
+      </esp-web-install-button>
+    </div>
+    <ol>
+      <li>Plug the download USB-C port into this computer. Hold the side button until the green LED lights, then release it, and click the button again.</li>
+      <li>Choose the USB serial device. Erase only if the installer asks on a board that has never run CURRNT.</li>
+      <li>Unplug USB and power the board from PoE. It appears on the network as currnt-poe.</li>
+    </ol>
+  </main>
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js"></script>
+  <script>
+    fetch("manifest.json")
+      .then((response) => (response.ok ? response.json() : Promise.reject()))
+      .then((data) => {
+        if (typeof data.version !== "string" || !data.version) return;
+        document.getElementById("firmware-version").textContent = data.version;
+        document.title = "Flash CURRNT " + data.version;
+      })
+      .catch(() => {});
+  </script>
+</body>
+</html>
