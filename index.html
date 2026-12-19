@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Flash CURRNT 2026.51.1</title>
+  <title>Flash CURRNT</title>
   <style>
     :root {
       color-scheme: dark;
@@ -22,16 +22,17 @@
       font: 16px/1.5 Inter, ui-sans-serif, system-ui, sans-serif;
     }
     main {
-      max-width: 38rem;
+      max-width: 40rem;
       margin: 0 auto;
       padding: 4.5rem 1.5rem 3rem;
     }
     p { color: var(--muted); }
     h1 { font-size: 2rem; font-weight: 560; letter-spacing: -0.03em; margin: 0 0 0.4rem; }
+    h2 { font-size: 1.15rem; font-weight: 560; letter-spacing: -0.02em; margin: 0 0 0.35rem; }
     .kicker { color: var(--accent); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; margin: 0 0 0.8rem; }
     .release {
-      margin: 0 0 1.5rem;
-      padding: 1rem 1.15rem 1.05rem;
+      margin: 0 0 0.9rem;
+      padding: 0.85rem 1rem 0.9rem;
       border: 1px solid var(--line);
       border-left: 3px solid var(--accent);
       background: rgba(245, 166, 35, 0.08);
@@ -51,45 +52,73 @@
       letter-spacing: -0.04em;
       line-height: 1;
     }
+    .boards { display: grid; gap: 0.9rem; margin: 1.4rem 0 1.6rem; }
+    .board {
+      margin: 0;
+      padding: 1rem 1.1rem 1.05rem;
+      border: 1px solid var(--line);
+      background: rgba(255, 255, 255, 0.02);
+    }
+    .board p { margin: 0 0 0.85rem; }
     ol { padding-left: 1.2rem; color: var(--muted); }
     li + li { margin-top: 0.35rem; }
     a { color: var(--fg); }
+    code { color: var(--fg); }
     esp-web-install-button { --esp-tools-button-color: var(--accent); --esp-tools-button-text-color: #1a1208; }
-    .install { margin: 1.6rem 0 1.8rem; }
   </style>
 </head>
 <body>
   <main>
     <p class="kicker">CURRNT</p>
-    <h1>Install the PoE meter firmware.</h1>
-    <section class="release" aria-labelledby="firmware-version-label">
-      <p class="release-label" id="firmware-version-label">Current firmware</p>
-      <p class="release-version" id="firmware-version">2026.51.1</p>
-    </section>
-    <p>Chrome or Edge on this computer, with the Unit PoE-P4 plugged in by a USB data cable. This image is for the v1.x Unit PoE-P4. After this USB install, the meter checks GitHub and installs a newer release on its own.</p>
-    <div class="install">
-      <esp-web-install-button manifest="manifest.json">
-        <button slot="activate">Connect and install</button>
-        <span slot="unsupported">Use Chrome or Edge on a computer. This browser cannot reach the USB port.</span>
-        <span slot="not-allowed">Open https://pixelwave.github.io/currnt/ so Chrome can use the USB port.</span>
-      </esp-web-install-button>
+    <h1>Choose the board, then install.</h1>
+    <p>Chrome or Edge on this computer, with a USB data cable. Each button installs only that board. The PoE image is <code>currnt-factory.bin</code>. The Spotpear image is <code>currnt-c3-factory.bin</code>.</p>
+    <div class="boards">
+      <section class="board">
+        <h2>M5Stack ESP32-P4 POE</h2>
+        <section class="release" aria-labelledby="poe-version-label">
+          <p class="release-label" id="poe-version-label">Current firmware</p>
+          <p class="release-version" id="poe-version">2026.51.1</p>
+        </section>
+        <p>Unit PoE-P4, v1.x silicon. After install, power it from PoE. It appears as currnt-poe.</p>
+        <esp-web-install-button manifest="manifest.json">
+          <button slot="activate">Install M5Stack ESP32-P4 POE</button>
+          <span slot="unsupported">Use Chrome or Edge on a computer. This browser cannot reach the USB port.</span>
+          <span slot="not-allowed">Open https://pixelwave.github.io/currnt/ so Chrome can use the USB port.</span>
+        </esp-web-install-button>
+      </section>
+      <section class="board">
+        <h2>Spotpear ESP32-C3</h2>
+        <section class="release" aria-labelledby="c3-version-label">
+          <p class="release-label" id="c3-version-label">Current firmware</p>
+          <p class="release-version" id="c3-version">2026.51.10</p>
+        </section>
+        <p>1.69 inch round display. USB power and Wi-Fi. It appears as currnt-c3. This card shows the C3 release. It is not the PoE release.</p>
+        <esp-web-install-button manifest="manifest-c3.json">
+          <button slot="activate">Install Spotpear ESP32-C3</button>
+          <span slot="unsupported">Use Chrome or Edge on a computer. This browser cannot reach the USB port.</span>
+          <span slot="not-allowed">Open https://pixelwave.github.io/currnt/ so Chrome can use the USB port.</span>
+        </esp-web-install-button>
+      </section>
     </div>
     <ol>
-      <li>Plug the download USB-C port into this computer. Hold the side button until the green LED lights, then release it, and click the button again.</li>
+      <li>Plug the board into this computer with a data cable. On the PoE board, hold the side button until the green LED lights, then release it, and click the matching button again.</li>
       <li>Choose the USB serial device. Erase only if the installer asks on a board that has never run CURRNT.</li>
-      <li>Unplug USB and power the board from PoE. It appears on the network as currnt-poe.</li>
+      <li>The PoE board then needs PoE. The Spotpear board stays on USB. Home Assistant adopts either one with the ESPHome key from this build.</li>
     </ol>
   </main>
   <script type="module" src="https://unpkg.com/esp-web-tools@10.4.0/dist/web/install-button.js"></script>
   <script>
-    fetch("manifest.json")
-      .then((response) => (response.ok ? response.json() : Promise.reject()))
-      .then((data) => {
-        if (typeof data.version !== "string" || !data.version) return;
-        document.getElementById("firmware-version").textContent = data.version;
-        document.title = "Flash CURRNT " + data.version;
-      })
-      .catch(() => {});
+    function loadVersion(url, id) {
+      fetch(url)
+        .then((response) => (response.ok ? response.json() : Promise.reject()))
+        .then((data) => {
+          if (typeof data.version !== "string" || !data.version) return;
+          document.getElementById(id).textContent = data.version;
+        })
+        .catch(() => {});
+    }
+    loadVersion("manifest.json", "poe-version");
+    loadVersion("manifest-c3.json", "c3-version");
   </script>
 </body>
 </html>
