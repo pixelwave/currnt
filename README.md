@@ -1,5 +1,8 @@
-# CURRNT
+If you find my work useful, please consider supporting:
 
+[![GitHub Sponsors](https://img.shields.io/badge/Sponsor-pixelWAVE-ea4aaa?logo=github-sponsors&logoColor=white)](https://donate.p-wave.de/) [![MakerWorld](https://img.shields.io/badge/MakerWorld-pixelWAVE-00AE42?logo=bambulab&logoColor=white)](https://makerworld.com/en/models/3854765)
+
+# CURRNT
 <img width="2580" height="1932" alt="horizontal" src="https://github.com/user-attachments/assets/2058e5df-36ae-4fb9-872d-c72f92870970" />
 
 CURRNT comes with a powerful web frontend as well as ESPHome based Home Assistant compatibility:
