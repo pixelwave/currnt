@@ -5,6 +5,7 @@ If you find my work useful, please consider supporting:
 # CURRNT
 <img width="2580" height="1932" alt="horizontal" src="https://github.com/user-attachments/assets/2058e5df-36ae-4fb9-872d-c72f92870970" />
 
+
 CURRNT comes with a powerful web frontend as well as ESPHome based Home Assistant compatibility:
 <img width="1876" height="1588" alt="web" src="https://github.com/user-attachments/assets/04b75a9e-4545-4773-ae79-f1206d20fdc4" />
 
